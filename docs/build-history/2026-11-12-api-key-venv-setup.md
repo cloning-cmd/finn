@@ -94,7 +94,7 @@ TAVILY_API_KEY=
 # Web Push (generate with: make vapid)
 VAPID_PUBLIC_KEY=
 VAPID_PRIVATE_KEY=
-VAPID_SUBJECT=[REDACTED]
+VAPID_SUBJECT=mailto:you@example.com
 
 # Admin endpoints (replay, costs) — simple shared secret
 ADMIN_TOKEN=dev
@@ -2307,15 +2307,15 @@ def sub(p, pairs):
     for a,b in pairs:
         assert a in s, (p, a); s=s.replace(a,b)
     f.write_text(s, encoding='utf-8', newline='\n'); print(p,'ok')
-env=[("CHEAP_MODEL=gemini/gemini-2.5-flash-lite","CHEAP_MODEL=[REDACTED]"),
-     ("CHEAP_MODEL_FALLBACK=groq/llama-3.3-70b-versatile","CHEAP_MODEL_FALLBACK=[REDACTED]"),
-     ("STRONG_MODEL=gemini/gemini-2.5-pro","STRONG_MODEL=[REDACTED]"),
-     ("STRONG_MODEL_FALLBACK=gemini/gemini-2.5-flash","STRONG_MODEL_FALLBACK=[REDACTED]")]
+env=[("CHEAP_MODEL=gemini/gemini-2.5-flash-lite","CHEAP_MODEL=gemini/gemini-3.5-flash-lite"),
+     ("CHEAP_MODEL_FALLBACK=groq/llama-3.3-70b-versatile","CHEAP_MODEL_FALLBACK=gemini/gemini-3.1-flash-lite"),
+     ("STRONG_MODEL=gemini/gemini-2.5-pro","STRONG_MODEL=gemini/gemini-3.5-flash"),
+     ("STRONG_MODEL_FALLBACK=gemini/gemini-2.5-flash","STRONG_MODEL_FALLBACK=gemini/gemini-3-flash-preview")]
 sub('.env', env); sub('.env.example', env)
-sub('api/config.py', [('cheap_model: str = "gemini/gemini-2.5-flash-lite"','cheap_model: str = "[REDACTED]"'),
-  ('cheap_model_fallback: str = "groq/llama-3.3-70b-versatile"','cheap_model_fallback: str = "[REDACTED]"'),
-  ('strong_model: str = "gemini/gemini-2.5-pro"','strong_model: str = "[REDACTED]"'),
-  ('strong_model_fallback: str = "gemini/gemini-2.5-flash"','strong_model_fallback: str = "[REDACTED]"')])
+sub('api/config.py', [('cheap_model: str = "gemini/gemini-2.5-flash-lite"','cheap_model: str = "gemini/gemini-3.5-flash-lite"'),
+  ('cheap_model_fallback: str = "groq/llama-3.3-70b-versatile"','cheap_model_fallback: str = "gemini/gemini-3.1-flash-lite"'),
+  ('strong_model: str = "gemini/gemini-2.5-pro"','strong_model: str = "gemini/gemini-3.5-flash"'),
+  ('strong_model_fallback: str = "gemini/gemini-2.5-flash"','strong_model_fallback: str = "gemini/gemini-3-flash-preview"')])
 sub('docs/DECISIONS.md', [("## 2026-11-12 (10:45) — Strong model on Gemini too",
 """## 2026-11-12 (11:15) — Gemini model IDs: 2.5 family is closed to new keys; pro tier needs billing
 - Finding (first real run): `gemini-2.5-flash-lite`, `-flash`, `-p
@@ -2329,7 +2329,7 @@ sub('docs/DECISIONS.md', [("## 2026-11-12 (10:45) — Strong model on Gemini too
 .env.example ok
 api/config.py ok
 docs/DECISIONS.md ok
-['[REDACTED]', '[REDACTED]'] ['[REDACTED]', '[REDACTED]']
+['gemini/gemini-3.5-flash', 'gemini/gemini-3-flash-preview'] ['gemini/gemini-3.5-flash-lite', 'gemini/gemini-3.1-flash-lite']
 ```
 
 </details>
@@ -2756,11 +2756,11 @@ print('GAPS', d['gaps']); print('COST', d['cost'])
 
 ```
 [done ] documents: 6 documents
-WARNING api.llm.router: llm guidance_extract/[REDACTED] failed: litellm.ServiceUnavailableError: GeminiException - {
-WARNING api.llm.router: llm guidance_extract/[REDACTED] failed: litellm.ServiceUnavailableError: GeminiException - {
+WARNING api.llm.router: llm guidance_extract/gemini/gemini-3.5-flash-lite failed: litellm.ServiceUnavailableError: GeminiException - {
+WARNING api.llm.router: llm guidance_extract/gemini/gemini-3.5-flash-lite failed: litellm.ServiceUnavailableError: GeminiException - {
   [done ] guidance: 58 promises from 355 management chunks
-WARNING api.llm.router: llm synthesize/[REDACTED] failed: litellm.ServiceUnavailableError: GeminiException - {
-WARNING api.llm.router: llm synthesize/[REDACTED] failed: Expecting ',' delimiter: line 8 column 6 (char 203)
+WARNING api.llm.router: llm synthesize/gemini/gemini-3.5-flash failed: litellm.ServiceUnavailableError: GeminiException - {
+WARNING api.llm.router: llm synthesize/gemini/gemini-3-flash-preview failed: Expecting ',' delimiter: line 8 column 6 (char 203)
   [done ] synthesis: 0 claims dropped by verifier
   [done ] done: ₹4.54
 ----
@@ -3755,9 +3755,9 @@ print('GAPS', d['gaps']); print('COST', d['cost'])
 [done ] resolve: Infosys Ltd (consolidated)
   [done ] tables: 5 years
   [done ] documents: 6 documents
-WARNING api.llm.router: llm guidance_extract/[REDACTED] failed: litellm.ServiceUnavailableError: GeminiException - {
+WARNING api.llm.router: llm guidance_extract/gemini/gemini-3.5-flash-lite failed: litellm.ServiceUnavailableError: GeminiException - {
   [done ] guidance: 20 promises from 355 management chunks
-WARNING api.llm.router: llm synthesize/[REDACTED] failed: Expecting value: line 1 column 1 (char 0)
+WARNING api.llm.router: llm synthesize/gemini/gemini-3.5-flash failed: Expecting value: line 1 column 1 (char 0)
   [done ] synthesis: 0 claims dropped by verifier
   [done ] done: ₹5.31
 ----

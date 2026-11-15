@@ -1689,7 +1689,7 @@ TAVILY_API_KEY=
 # Web Push (generate with: make vapid)
 VAPID_PUBLIC_KEY=
 VAPID_PRIVATE_KEY=
-VAPID_SUBJECT=[REDACTED]
+VAPID_SUBJECT=mailto:you@example.com
 
 # Admin endpoints (replay, costs) — simple shared secret
 ADMIN_TOKEN=dev
@@ -1744,7 +1744,7 @@ class Settings(BaseSettings):
 
     vapid_public_key: str = ""
     vapid_private_key: str = ""
-    vapid_subject: str = "[REDACTED]"
+    vapid_subject: str = "mailto:finn@example.com"
 
     admin_token: str = "dev"
     web_origins: str = "http://localhost:3000"

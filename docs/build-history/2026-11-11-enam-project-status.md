@@ -1907,7 +1907,7 @@ TAVILY_API_KEY=
 # Web Push (generate with: make vapid)
 VAPID_PUBLIC_KEY=
 VAPID_PRIVATE_KEY=
-VAPID_SUBJECT=[REDACTED]
+VAPID_SUBJECT=mailto:you@example.com
 
 # Admin endpoints (replay, costs) — simple shared secret
 ADMIN_TOKEN=dev

@@ -16,9 +16,11 @@ for envf in glob.glob(os.path.join(REPO, "**", ".env*"), recursive=True):
         continue
     for line in open(envf, encoding="utf8", errors="ignore"):
         if "=" in line and not line.lstrip().startswith("#"):
-            v = line.split("=", 1)[1].strip().strip('"').strip("'")
-            if len(v) >= 12 and not v.startswith("http") or (v.startswith("postgres") and "@" in v):
+            k, v = line.split("=", 1)
+            v = v.strip().strip('"').strip("'")
+            if len(v) >= 8 and re.search(r"KEY|TOKEN|SECRET|PASSWORD|PAT|DATABASE_URL|DSN|PRIVATE", k.upper()):
                 secrets.add(v)
+secrets = sorted(secrets, key=len, reverse=True)  # longest first, deterministic
 PATTERNS = [
     r"sk-ant-[A-Za-z0-9_\-]{20,}", r"sk-[A-Za-z0-9_\-]{20,}", r"gsk_[A-Za-z0-9]{20,}",
     r"AIza[0-9A-Za-z_\-]{30,}", r"gh[pousr]_[A-Za-z0-9]{30,}", r"github_pat_[A-Za-z0-9_]{30,}",
