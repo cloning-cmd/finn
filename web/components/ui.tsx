@@ -10,6 +10,7 @@ export function PageHeader({ title, eyebrow, right, children }: { title: ReactNo
     <header className="sticky top-0 z-30 -mx-4 bg-bg/85 px-4 pb-3 pt-4 backdrop-blur-xl md:-mx-6 md:px-6" style={{ top: "env(safe-area-inset-top, 0px)" }}>
       <div className="flex items-end gap-3">
         <div className="min-w-0">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">FINN for Groww</div>
           {eyebrow && <div className="text-[12px] font-medium text-muted">{eyebrow}</div>}
           <h1 className="truncate text-[26px] font-semibold leading-tight tracking-[-0.02em]">{title}</h1>
         </div>

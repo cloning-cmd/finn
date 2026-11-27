@@ -8,10 +8,10 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "FINN",
-  description: "Inbox-zero for your Indian equity portfolio.",
+  title: "FINN for Groww",
+  description: "FINN for Groww: inbox-zero for your Indian equity portfolio. Built for the Groww AI Engineer assignment.",
   manifest: "/manifest.json",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "FINN" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "FINN for Groww" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
 };
 export const viewport: Viewport = {

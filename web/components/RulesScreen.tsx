@@ -109,7 +109,7 @@ export default function RulesScreen() {
   const pushSub: Record<PushStatus, string> = {
     on: "On for this device", off: "Alerts still land in the inbox",
     denied: "Blocked in this browser's site settings", unsupported: "This browser does not support Web Push",
-    ios_needs_install: "On iPhone: Share, Add to Home Screen, then open FINN from the icon",
+    ios_needs_install: "On iPhone: Share, Add to Home Screen, then open FINN for Groww from the icon",
   };
 
   return (

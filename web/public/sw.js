@@ -31,7 +31,7 @@ self.addEventListener("fetch", (e) => {
 });
 
 self.addEventListener("push", (e) => {
-  let data = { title: "FINN", body: "", url: "/" };
+  let data = { title: "FINN for Groww", body: "", url: "/" };
   try { data = { ...data, ...e.data.json() }; } catch { data.body = e.data ? e.data.text() : ""; }
   e.waitUntil(self.registration.showNotification(data.title, {
     body: data.body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", data: { url: data.url }, tag: data.tag,

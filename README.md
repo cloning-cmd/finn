@@ -1,11 +1,11 @@
-# FINN — a finite brief for Indian equity investors
+# FINN for Groww — a finite brief for Indian equity investors
 
 Mobile-first PWA + API that turns NSE/BSE filings, EOD prices, annual reports and concall transcripts into a ranked
 brief that *ends*, alerts you can configure in plain English, and research grounded only in primary sources.
 
 **Thesis:** attention is the budget. FINN's success metric is how little the investor has to read.
 
-Built for the ENAM "AI Engineer Build Challenge" (Nov 2026). Status: Phase 0 (scaffold + de-risk) — see
+Built for Groww as an AI Engineer assignment (originally the ENAM "AI Engineer Build Challenge", Nov 2026). Status: Phase 0 (scaffold + de-risk) — see
 `docs/STATE.md`.
 
 ## Signature features
