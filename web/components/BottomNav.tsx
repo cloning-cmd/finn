@@ -14,13 +14,13 @@ export default function BottomNav() {
   const path = usePathname();
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 px-3" style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)" }}>
-      <ul className="mx-auto flex max-w-[440px] items-stretch rounded-[22px] border border-line bg-surface/90 p-1.5 shadow-[0_8px_30px_rgb(0_0_0/0.25)] backdrop-blur-xl">
+      <ul className="mx-auto flex max-w-[440px] items-stretch rounded-full border border-line bg-surface/90 p-1.5 shadow-[0_10px_30px_rgb(0_0_0/0.14)] backdrop-blur-xl">
         {TABS.map((t) => {
           const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
           return (
             <li key={t.href} className="flex-1">
               <Link href={t.href} aria-current={active ? "page" : undefined}
-                className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-2xl text-[10.5px] font-medium transition-colors ${active ? "bg-accent/12 text-accent" : "text-muted hover:text-fg"}`}>
+                className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-medium transition-colors ${active ? "bg-accent/14 text-accent font-semibold" : "text-muted hover:text-fg"}`}>
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.1 : 1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={t.icon} /></svg>
                 {t.label}
               </Link>

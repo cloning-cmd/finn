@@ -87,18 +87,23 @@ export default function BriefScreen() {
       </PageHeader>
 
       {brief && (
-        <section className="surface mt-1 grid grid-cols-3 divide-x divide-line rounded-2xl py-3">
-          <div className="px-4">
-            <div className="text-[11.5px] text-muted">Needs a look</div>
-            <div className="tabular text-[22px] font-semibold tracking-tight">{Math.max(matter - hidden, 0)}</div>
-          </div>
-          <div className="px-4">
-            <div className="text-[11.5px] text-muted">Filtered out</div>
-            <div className="tabular text-[22px] font-semibold tracking-tight text-muted">{brief.counts.buried}<span className="text-[13px] font-normal text-faint">/{total}</span></div>
-          </div>
-          <div className="px-4">
-            <div className="text-[11.5px] text-muted">Time saved</div>
-            <div className="tabular text-[22px] font-semibold tracking-tight">{Math.round(brief.minutes_saved)}<span className="ml-0.5 text-[13px] font-normal text-muted">min</span></div>
+        <section className="hero mt-2 rounded-3xl p-5">
+          <div className="relative z-10">
+            <div className="text-[12px] font-medium text-white/80">Today&apos;s brief · {WIN_LABEL[win]}</div>
+            <div className="mt-1 flex items-end gap-2">
+              <span className="tabular text-[44px] font-bold leading-none tracking-tight">{Math.max(matter - hidden, 0)}</span>
+              <span className="pb-1 text-[14px] font-medium text-white/85">{Math.max(matter - hidden, 0) === 1 ? "thing needs" : "things need"} a look</span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="rounded-2xl bg-white/15 px-3 py-2 backdrop-blur-sm">
+                <div className="text-[11px] text-white/75">Filtered out</div>
+                <div className="tabular text-[18px] font-semibold">{brief.counts.buried}<span className="text-[12px] font-normal text-white/70"> of {total}</span></div>
+              </div>
+              <div className="rounded-2xl bg-white/15 px-3 py-2 backdrop-blur-sm">
+                <div className="text-[11px] text-white/75">Time saved</div>
+                <div className="tabular text-[18px] font-semibold">{Math.round(brief.minutes_saved)}<span className="text-[12px] font-normal text-white/70"> min</span></div>
+              </div>
+            </div>
           </div>
         </section>
       )}
@@ -111,7 +116,7 @@ export default function BriefScreen() {
 
       {!brief && !err && (
         <div className="mt-1 space-y-3">
-          <Skeleton className="h-[74px]" />
+          <Skeleton className="h-[170px] rounded-3xl" />
           {slow && <p className="px-1 text-[12.5px] text-muted">Waking the server. The first load after a quiet spell takes up to a minute.</p>}
           {[0, 1, 2].map((i) => <Skeleton key={i} className="h-32" />)}
         </div>

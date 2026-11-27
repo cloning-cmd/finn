@@ -3,37 +3,46 @@
 /* FINN design tokens. Dark default; light via prefers-color-scheme or [data-theme="light"].
    Neutral surfaces, one blue accent for interaction, green/red ONLY for directional numbers and statuses. */
 :root {
-  --bg: #09090b;
-  --surface: #111114;
-  --surface-2: #18181c;
-  --line: #232329;
-  --line-strong: #303038;
-  --fg: #ededf0;
-  --muted: #9a9aa4;
-  --faint: #63636d;
-  --accent: #7b96ff;
-  --accent-fg: #0b1020;
-  --up: #3ecf8e;
-  --down: #f2555a;
-  --warn: #f5a524;
+  --bg: #0e1015;
+  --surface: #171a21;
+  --surface-2: #1f232c;
+  --line: #262b35;
+  --line-strong: #343a47;
+  --fg: #f1f3f7;
+  --muted: #98a0b0;
+  --faint: #636b7a;
+  --accent: #00d09c;
+  --accent-fg: #04201a;
+  --brand-2: #7c8cff;
+  --up: #00d09c;
+  --down: #ff7a59;
+  --warn: #f5b942;
+  --hero-a: #0b3b34;
+  --hero-b: #1b2466;
+  --hero-fg: #ffffff;
   --shadow: 0 0 0 1px var(--line);
+  --glow: radial-gradient(60% 40% at 50% 0%, rgb(0 208 156 / 0.16), transparent 70%);
   --avatar-l: 68%;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #f5f6f8; --surface: #ffffff; --surface-2: #f0f1f4; --line: #e5e7eb; --line-strong: #d4d7dd;
-    --fg: #0f1115; --muted: #5d6470; --faint: #9aa0aa; --accent: #3355e8; --accent-fg: #ffffff;
-    --up: #0f9a58; --down: #d4343a; --warn: #b7741a; --avatar-l: 42%;
-    --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 0 0 1px var(--line);
+    --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f1f4f8; --line: #e6eaf0; --line-strong: #d3d9e2;
+    --fg: #1b1d2a; --muted: #5c6378; --faint: #9aa1b3; --accent: #00b386; --accent-fg: #ffffff; --brand-2: #5367ff;
+    --up: #00a37a; --down: #e5533a; --warn: #b7741a; --avatar-l: 38%;
+    --hero-a: #00b386; --hero-b: #5367ff; --hero-fg: #ffffff;
+    --shadow: 0 1px 2px rgb(27 29 42 / 0.04), 0 6px 20px rgb(27 29 42 / 0.05), 0 0 0 1px var(--line);
+    --glow: radial-gradient(60% 40% at 50% 0%, rgb(0 179 134 / 0.14), transparent 70%);
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
-  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #f0f1f4; --line: #e5e7eb; --line-strong: #d4d7dd;
-  --fg: #0f1115; --muted: #5d6470; --faint: #9aa0aa; --accent: #3355e8; --accent-fg: #ffffff;
-  --up: #0f9a58; --down: #d4343a; --warn: #b7741a; --avatar-l: 42%;
-  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 0 0 1px var(--line);
+  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f1f4f8; --line: #e6eaf0; --line-strong: #d3d9e2;
+  --fg: #1b1d2a; --muted: #5c6378; --faint: #9aa1b3; --accent: #00b386; --accent-fg: #ffffff; --brand-2: #5367ff;
+  --up: #00a37a; --down: #e5533a; --warn: #b7741a; --avatar-l: 38%;
+  --hero-a: #00b386; --hero-b: #5367ff; --hero-fg: #ffffff;
+  --shadow: 0 1px 2px rgb(27 29 42 / 0.04), 0 6px 20px rgb(27 29 42 / 0.05), 0 0 0 1px var(--line);
+  --glow: radial-gradient(60% 40% at 50% 0%, rgb(0 179 134 / 0.14), transparent 70%);
   color-scheme: light;
 }
 
@@ -49,6 +58,7 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-brand-2: var(--brand-2);
   --color-up: var(--up);
   --color-down: var(--down);
   --color-warn: var(--warn);
@@ -64,11 +74,19 @@ body {
   font-size: 14px;
   line-height: 1.45;
   margin: 0;
+  background-image: var(--glow);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
 }
 .tabular { font-variant-numeric: tabular-nums; }
 .surface { background: var(--surface); box-shadow: var(--shadow); }
+.hero { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg); box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--hero-a) 55%, transparent); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto -20% -60% 30%; height: 160%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.18), transparent); pointer-events: none; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 70%, var(--brand-2))); color: var(--accent-fg); box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--accent) 70%, transparent); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main { animation: rise .35s ease both; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::selection { background: color-mix(in oklab, var(--accent) 35%, transparent); }
 

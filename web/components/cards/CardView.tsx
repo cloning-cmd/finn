@@ -138,7 +138,7 @@ export default function CardView({ card, compact = false, onChip, onExpand }: {
   const chips: Chip[] = related > 0 ? [{ label: `${related} related`, action: "open_source", arg: "related" }, ...(card.chips ?? [])] : (card.chips ?? []);
   const lead = card.tier === "lead";
   return (
-    <article className={cx("surface rounded-2xl", compact ? "px-4 py-3" : "p-4", compact && onExpand && "cursor-pointer")}
+    <article className={cx("surface rounded-3xl transition-shadow hover:shadow-[0_10px_30px_-12px_var(--accent)]", compact ? "px-4 py-3" : "p-4", compact && onExpand && "cursor-pointer")}
       onClick={compact && onExpand ? () => onExpand(card) : undefined}>
       <header className="flex items-center gap-3">
         <TickerAvatar ticker={card.ticker} size={compact ? 32 : 36} />
@@ -168,7 +168,7 @@ export default function CardView({ card, compact = false, onChip, onExpand }: {
             <div className="-mx-1 mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3">
               {chips.map((c, i) => (
                 <button key={i} onClick={(e) => { e.stopPropagation(); onChip?.(c, card); }}
-                  className={cx("rounded-lg px-2.5 py-1.5 text-[12.5px] font-medium transition-colors",
+                  className={cx("rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors",
                     c.action === "open_research" ? "bg-accent/12 text-accent hover:bg-accent/20" : "text-muted hover:bg-surface-2 hover:text-fg")}>
                   {c.label}
                 </button>

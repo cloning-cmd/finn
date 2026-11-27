@@ -4,13 +4,26 @@ import type { ReactNode } from "react";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
+/** Wordmark: rising-line glyph in a gradient tile, FINN, and the Groww tag. Own mark, not Groww's logo. */
+export function Brand() {
+  return (
+    <div className="mb-1.5 flex items-center gap-2">
+      <span className="flex h-6 w-6 items-center justify-center rounded-[8px] text-white shadow-[0_4px_10px_-3px_var(--accent)]" style={{ background: "linear-gradient(135deg, var(--accent), var(--brand-2))" }}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" /></svg>
+      </span>
+      <span className="text-[13px] font-bold tracking-tight">FINN</span>
+      <span className="rounded-full bg-accent/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent">for Groww</span>
+    </div>
+  );
+}
+
 /** Sticky large-title header. `eyebrow` sits above the title; `right` aligns with it; children render below. */
 export function PageHeader({ title, eyebrow, right, children }: { title: ReactNode; eyebrow?: ReactNode; right?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="sticky top-0 z-30 -mx-4 bg-bg/85 px-4 pb-3 pt-4 backdrop-blur-xl md:-mx-6 md:px-6" style={{ top: "env(safe-area-inset-top, 0px)" }}>
+    <header className="sticky top-0 z-30 -mx-4 bg-bg/80 px-4 pb-3 pt-4 backdrop-blur-xl md:-mx-6 md:px-6" style={{ top: "env(safe-area-inset-top, 0px)" }}>
       <div className="flex items-end gap-3">
         <div className="min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">FINN for Groww</div>
+          <Brand />
           {eyebrow && <div className="text-[12px] font-medium text-muted">{eyebrow}</div>}
           <h1 className="truncate text-[26px] font-semibold leading-tight tracking-[-0.02em]">{title}</h1>
         </div>
@@ -25,11 +38,11 @@ export function Segmented<T extends string>({ options, value, onChange, labels, 
   options: readonly T[]; value: T; onChange: (v: T) => void; labels?: Partial<Record<T, string>>; className?: string;
 }) {
   return (
-    <div role="tablist" className={cx("flex rounded-xl bg-surface-2 p-1", className)}>
+    <div role="tablist" className={cx("flex rounded-full bg-surface-2 p-1", className)}>
       {options.map((o) => (
         <button key={o} role="tab" aria-selected={o === value} onClick={() => onChange(o)}
-          className={cx("flex-1 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors",
-            o === value ? "bg-surface text-fg shadow-[var(--shadow)]" : "text-muted hover:text-fg")}>
+          className={cx("flex-1 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors",
+            o === value ? "bg-accent text-accent-fg shadow-[0_4px_12px_-4px_var(--accent)]" : "text-muted hover:text-fg")}>
           {labels?.[o] ?? o}
         </button>
       ))}
@@ -76,7 +89,7 @@ export function Badge({ tone = "neutral", children, className }: { tone?: Tone; 
 /** A titled surface block. */
 export function Panel({ title, action, children, className, pad = true }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; pad?: boolean }) {
   return (
-    <section className={cx("surface rounded-2xl", pad && "p-4", className)}>
+    <section className={cx("surface rounded-3xl", pad && "p-4", className)}>
       {(title || action) && (
         <div className={cx("mb-3 flex items-center gap-2", !pad && "px-4 pt-4")}>
           {title && <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>}
@@ -136,11 +149,11 @@ export function Skeleton({ className }: { className?: string }) {
 export function Button({ children, onClick, variant = "primary", disabled, type = "button", className, size = "md" }: {
   children: ReactNode; onClick?: () => void; variant?: "primary" | "secondary" | "ghost"; disabled?: boolean; type?: "button" | "submit"; className?: string; size?: "sm" | "md";
 }) {
-  const v = variant === "primary" ? "bg-accent text-accent-fg hover:opacity-90" : variant === "secondary" ? "bg-surface-2 text-fg hover:bg-line" : "text-muted hover:text-fg";
+  const v = variant === "primary" ? "btn-primary hover:brightness-105 active:scale-[0.98]" : variant === "secondary" ? "bg-surface-2 text-fg hover:bg-line" : "text-muted hover:text-fg";
   const s = size === "sm" ? "h-8 px-3 text-[12.5px]" : "h-10 px-4 text-[13.5px]";
   return (
     <button type={type} onClick={onClick} disabled={disabled}
-      className={cx("inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl font-medium transition disabled:opacity-40", v, s, className)}>
+      className={cx("inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-semibold transition disabled:opacity-40", v, s, className)}>
       {children}
     </button>
   );
