@@ -5,6 +5,8 @@ brief that *ends*, alerts you can configure in plain English, and research groun
 
 **Thesis:** attention is the budget. FINN's success metric is how little the investor has to read.
 
+Prompts used to build it, the runtime prompts and the evals: [`docs/PROMPTS_AND_EVALS.md`](docs/PROMPTS_AND_EVALS.md).
+
 Built for Groww as an AI Engineer assignment (originally the ENAM "AI Engineer Build Challenge", Nov 2026). Status: Phase 0 (scaffold + de-risk) — see
 `docs/STATE.md`.
 
